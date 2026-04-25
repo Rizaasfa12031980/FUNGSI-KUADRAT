@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grafik Fungsi Kuadrat - Media Belajar Kelas X</title>
+    <style>
+        /* ================= CSS VARIABLES & RESET ================= */
+        :root {
+            --navy: #1B3A57;
+            --blue-muda: #4A90E2;
+            --kuning: #F5A623;
+            --pink-hero: #FF7B9C;
+            --bg-body: #F4F7F6;
+            --bg-card: #FFFFFF;
+            --text-main: #2C3E50;
+            --text-light: #7F8C8D;
+            --success: #2ECC71;
+            --danger: #E74C3C;
+            --shadow: 0 8px 24px rgba(27, 58, 87, 0.1);
+            --radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            font-size: 16px;
+        }
+
+        /* ================= NAVIGATION & HEADER ================= */
+        header {
+            background-color: var(--navy);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .logo-title {
+            font-weight: bold;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--kuning);
+        }
+
+        nav {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background-color: var(--blue-muda);
+            color: white;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        .icon-btn {
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .icon-btn:hover { background: var(--kuning); color: var(--navy); }
+        .icon-btn svg { width: 20px; height: 20px; fill: currentColor; }
+
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background:none; border:none; padding:10px;}
+        .hamburger span { width: 25px; height: 3px; background: white; border-radius: 3px; transition: 0.3s; }
+
+        /* ================= LAYOUT & CARDS ================= */
+        main { padding: 2rem; max-width: 1200px; margin: 0 auto; min-height: calc(100vh - 150px); }
+        section { display: none; animation: fadeIn 0.4s ease-out; }
+        section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        h1, h2, h3 { color: var(--navy); margin-bottom: 1rem; }
+        h1 { font-size: 2.2rem; }
+        h2 { font-size: 1.8rem; border-bottom: 3px solid var(--kuning); display: inline-block; padding-bottom: 5px; }
+
+        .btn-primary {
+            background-color: var(--blue-muda);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(74, 144, 226, 0.3);
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 48px; /* Touch target */
+        }
+        .btn-primary:hover { background-color: var(--navy); transform: translateY(-2px); }
+        .btn-secondary { background-color: var(--kuning); color: var(--navy); border: none; padding: 10px 20px; border-radius: 20px; font-weight: bold; cursor: pointer; transition: var(--transition); min-height: 48px;}
+        .btn-secondary:hover { background-color: #e09600; }
+
+        /* ================= BERANDA ================= */
+        .hero {
+            background-color: var(--pink-hero);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: var(--radius);
+            text-align: center;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+        }
+        .hero h1 { color: white; border: none; margin-bottom: 15px;}
+        .hero p { font-size: 1.2rem; margin-bottom: 20px; }
+
+        .progress-container { background: #e0e0e0; height: 20px; border-radius: 10px; overflow: hidden; margin: 15px 0; }
+        .progress-bar { background: var(--success); height: 100%; width: 0%; transition: width 0.5s ease; }
+        
+        .dashboard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+        .badge { background: var(--kuning); color: var(--navy); padding: 5px 15px; border-radius: 20px; font-weight: bold; font-size: 0.9rem; display: inline-block;}
+
+        .graph-thumbs { display: flex; gap: 15px; justify-content: center; margin-top: 15px; }
+        .thumb-card { background: white; padding: 10px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); width: 120px; text-align: center;}
+        .thumb-card svg { width: 80px; height: 80px; }
+
+        /* ================= MATERI ================= */
+        .materi-nav { display: flex; justify-content: center; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;}
+        .step-indicator { width: 30px; height: 30px; border-radius: 50%; background: #ddd; display: flex; justify-content: center; align-items: center; font-weight: bold; color: white; transition: 0.3s;}
+        .step-indicator.active { background: var(--blue-muda); }
+        .step-indicator.done { background: var(--success); }
+
+        .materi-content { display: none; animation: fadeIn 0.3s; }
+        .materi-content.active { display: block; }
+        
+        .flashcard-container { perspective: 1000px; width: 100%; max-width: 400px; margin: 20px auto; height: 250px; }
+        .flashcard { width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; cursor: pointer; position: relative;}
+        .flashcard.flipped { transform: rotateY(180deg); }
+        .flashcard-face { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; display: flex; flex-direction: column; justify-content: center; align-items: center; border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; text-align: center;}
+        .flashcard-front { background-color: var(--blue-muda); color: white; }
+        .flashcard-back { background-color: var(--kuning); color: var(--navy); transform: rotateY(180deg); }
+
+        .simulation-area { display: flex; flex-wrap: wrap; gap: 2rem; align-items: flex-start; }
+        .sim-controls { flex: 1; min-width: 250px; background: var(--bg-body); padding: 20px; border-radius: 12px;}
+        .sim-canvas-container { flex: 2; min-width: 300px; background: white; border: 2px solid var(--navy); border-radius: 12px; padding: 10px; text-align: center;}
+        canvas { max-width: 100%; height: auto; }
+        
+        .slider-group { margin-bottom: 15px; }
+        .slider-group label { display: block; font-weight: bold; margin-bottom: 5px; color: var(--navy);}
+        input[type="range"] { width: 100%; accent-color: var(--blue-muda); height: 8px; border-radius: 4px; outline: none; }
+
+        /* ================= CONTOH SOAL ================= */
+        .contoh-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+        .contoh-card { border-top: 5px solid var(--blue-muda); }
+        .contoh-card h3 { color: var(--blue-muda); }
+        .math-box { background: #f8f9fa; padding: 10px; border-left: 4px solid var(--kuning); font-family: monospace; font-size: 1.1rem; margin: 10px 0;}
+
+        /* ================= LATIHAN ================= */
+        .quiz-status { display: flex; justify-content: space-between; margin-bottom: 20px; font-weight: bold; color: var(--navy);}
+        .question-block { display: none; }
+        .question-block.active { display: block; animation: fadeIn 0.3s; }
+        
+        /* TF Styles */
+        .tf-options { display: flex; gap: 15px; justify-content: center; margin-top: 20px; }
+        .tf-btn { padding: 15px 30px; font-size: 1.2rem; border-radius: 10px; border: 2px solid var(--navy); background: white; cursor: pointer; transition: 0.2s; font-weight:bold;}
+        .tf-btn:hover { background: var(--bg-body); }
+        
+        /* Matching & DND Styles (Tap to Place approach for max mobile compatibility) */
+        .match-container { display: flex; justify-content: space-around; gap: 10px; flex-wrap: wrap; margin-top: 20px;}
+        .match-col { display: flex; flex-direction: column; gap: 10px; flex: 1; min-width: 140px;}
+        .match-item { padding: 15px; background: white; border: 2px solid var(--blue-muda); border-radius: 8px; text-align: center; cursor: pointer; user-select: none; transition: 0.2s; font-weight: 500;}
+        .match-item.selected { background: var(--kuning); border-color: var(--navy); transform: scale(1.05);}
+        .match-item.matched { background: var(--success); color: white; border-color: var(--success); cursor: default; opacity: 0.8;}
+        
+        .dnd-area { display: flex; flex-wrap: wrap; gap: 15px; margin-top: 20px; justify-content: center;}
+        .dnd-source { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; padding: 15px; background: var(--bg-body); border-radius: 10px; width: 100%;}
+        .dnd-target { width: 100px; height: 50px; border: 2px dashed var(--navy); border-radius: 8px; display: inline-flex; justify-content: center; align-items: center; font-weight: bold; background: white; margin: 0 5px; vertical-align: middle; cursor: pointer;}
+        .dnd-target.filled { border-style: solid; background: var(--blue-muda); color: white; border-color: var(--blue-muda);}
+
+        .feedback-msg { text-align: center; font-size: 1.2rem; font-weight: bold; margin-top: 20px; min-height: 30px; }
+        .feedback-msg.correct { color: var(--success); }
+        .feedback-msg.wrong { color: var(--danger); }
+
+        .certificate { text-align: center; display: none; padding: 30px; border: 5px double var(--kuning); background: #fffcf0; border-radius: 20px;}
+
+        /* ================= REFLEKSI ================= */
+        .emoji-group { display: flex; justify-content: center; gap: 20px; margin: 20px 0; }
+        .emoji-btn { font-size: 3rem; background: none; border: none; cursor: pointer; filter: grayscale(100%); transition: 0.3s; opacity: 0.5;}
+        .emoji-btn.selected, .emoji-btn:hover { filter: grayscale(0%); opacity: 1; transform: scale(1.2); }
+        textarea { width: 100%; height: 100px; padding: 15px; border-radius: 10px; border: 1px solid #ccc; resize: vertical; margin-bottom: 15px; font-size: 1rem;}
+
+        /* ================= PENGEMBANG ================= */
+        .dev-card { text-align: center; max-width: 400px; margin: 0 auto; }
+        .dev-avatar { width: 120px; height: 120px; background: var(--navy); color: white; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 3rem; margin: 0 auto 20px; border: 4px solid var(--kuning);}
+        footer { text-align: center; padding: 20px; background: var(--navy); color: white; margin-top: auto; }
+
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 768px) {
+            header { flex-wrap: wrap; padding: 10px 15px;}
+            .hamburger { display: flex; order: 1;}
+            .logo-title { order: 0; font-size: 1.1rem;}
+            .controls { order: 2; }
+            nav {
+                display: none; width: 100%; flex-direction: column; background: var(--navy); padding: 15px 0; order: 3; gap: 5px;
+            }
+            nav.mobile-open { display: flex; }
+            .nav-btn { width: 100%; text-align: left; padding: 12px 20px; border-radius: 0; }
+            
+            .dashboard-grid { grid-template-columns: 1fr; }
+            h1 { font-size: 1.8rem; }
+            .simulation-area { flex-direction: column-reverse; }
+            .sim-controls, .sim-canvas-container { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- AUDIO ENGINE (HTML5 Audio API placeholders for synth will be in JS) -->
+    <header>
+        <div class="logo-title">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14h-2V9h-2V7h4v10z"/></svg>
+            MathXplore
+        </div>
+        
+        <button class="hamburger" id="mobileToggle" aria-label="Menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav id="mainNav">
+            <button class="nav-btn active" data-target="beranda">Beranda</button>
+            <button class="nav-btn" data-target="materi">Materi</button>
+            <button class="nav-btn" data-target="contoh">Contoh Soal</button>
+            <button class="nav-btn" data-target="latihan">Latihan</button>
+            <button class="nav-btn" data-target="refleksi">Refleksi</button>
+            <button class="nav-btn" data-target="pengembang">Pengembang</button>
+        </nav>
+
+        <div class="controls">
+            <button class="icon-btn" id="btnBgm" title="Play/Pause BGM" aria-label="BGM">
+                <svg id="iconVol" viewBox="0 0 24 24"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM3 9v6h4l5 5V4L7 9H3zm16 3c0 3.53-2.04 6.58-5 8.05v-2.13c1.89-1.15 3.2-3.14 3.2-5.92s-1.31-4.77-3.2-5.92V4.95c2.96 1.47 5 4.52 5 8.05z"/></svg>
+            </button>
+            <button class="icon-btn" id="btnFullscreen" title="Fullscreen" aria-label="Fullscreen">
+                <svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- ================= SECTION: BERANDA ================= -->
+        <section id="beranda" class="active">
+            <div class="hero">
+                <h1>Belajar Grafik Fungsi Kuadrat</h1>
+                <p>Mari temukan rahasia bentuk parabola, dari rumus hingga gambar nyata dengan cara yang menyenangkan!</p>
+                <button class="btn-primary" onclick="app.navigate('materi'); app.playSound('click');">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                    Mulai Belajar
+                </button>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h2>Kemajuan Belajarmu</h2>
+                    <p>Terus semangat! Selesaikan materi dan latihan untuk mencapai 100%.</p>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="mainProgress" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <p style="text-align: right; font-weight: bold; color: var(--navy);" id="progressText">0% Selesai</p>
+                    <div style="margin-top:10px;">
+                        <span class="badge" id="badgeSiswa">Pemula Math</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>Bentuk Parabola</h2>
+                    <p>Fungsi kuadrat selalu membentuk kurva mulus yang disebut Parabola.</p>
+                    <div class="graph-thumbs">
+                        <div class="thumb-card">
+                            <svg viewBox="0 0 100 100" stroke="var(--blue-muda)" stroke-width="4" fill="none">
+                                <path d="M 20 20 Q 50 100 80 20" />
+                                <line x1="10" y1="50" x2="90" y2="50" stroke="#ccc" stroke-width="2"/>
+                                <line x1="50" y1="10" x2="50" y2="90" stroke="#ccc" stroke-width="2"/>
+                            </svg>
+                            <small>Terbuka ke Atas</small>
+                        </div>
+                        <div class="thumb-card">
+                            <svg viewBox="0 0 100 100" stroke="var(--danger)" stroke-width="4" fill="none">
+                                <path d="M 20 80 Q 50 0 80 80" />
+                                <line x1="10" y1="50" x2="90" y2="50" stroke="#ccc" stroke-width="2"/>
+                                <line x1="50" y1="10" x2="50" y2="90" stroke="#ccc" stroke-width="2"/>
+                            </svg>
+                            <small>Terbuka ke Bawah</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION: MATERI ================= -->
+        <section id="materi">
+            <div class="card">
+                <h2>Eksplorasi Materi</h2>
+                <div class="materi-nav" id="materiNav">
+                    <div class="step-indicator active">1</div>
+                    <div class="step-indicator">2</div>
+                    <div class="step-indicator">3</div>
+                    <div class="step-indicator">4</div>
+                    <div class="step-indicator">5</div>
+                </div>
+
+                <!-- Sub 1: Bentuk Umum -->
+                <div class="materi-content active" id="mat1">
+                    <h3>1. Bentuk Umum Fungsi Kuadrat</h3>
+                    <p>Fungsi kuadrat adalah fungsi polinomial yang memiliki variabel dengan pangkat tertinggi dua.</p>
+                    <div class="math-box">
+                        f(x) = ax² + bx + c
+                    </div>
+                    <ul>
+                        <li><strong>a, b, c</strong> adalah bilangan real (nyata).</li>
+                        <li>Syarat utama: <strong>a ≠ 0</strong> (Jika a = 0, maka menjadi garis lurus, bukan parabola).</li>
+                        <li><strong>x</strong> adalah variabel bebas.</li>
+                    </ul>
+                    <button class="btn-secondary" style="margin-top:15px;" onclick="app.speak('Fungsi kuadrat memiliki bentuk umum f x sama dengan a x kuadrat ditambah b x ditambah c, dengan syarat a tidak boleh sama dengan nol.')">
+                        🔊 Dengarkan
+                    </button>
+                </div>
+
+                <!-- Sub 2: Unsur-unsur -->
+                <div class="materi-content" id="mat2">
+                    <h3>2. Unsur-unsur Grafik Parabola</h3>
+                    <div class="flashcard-container" onclick="this.querySelector('.flashcard').classList.toggle('flipped'); app.playSound('click');">
+                        <div class="flashcard" title="Klik untuk membalik">
+                            <div class="flashcard-face flashcard-front">
+                                <h2>Titik Puncak (Titik Balik)</h2>
+                                <p>Klik untuk melihat penjelasannya</p>
+                            </div>
+                            <div class="flashcard-face flashcard-back">
+                                <p>Titik tertinggi atau terendah dari grafik. Dirumuskan dengan:</p>
+                                <strong>(-b / 2a , -D / 4a)</strong>
+                                <p>dimana D = b² - 4ac</p>
+                            </div>
+                        </div>
+                    </div>
+                    <p>Unsur penting lainnya: Sumbu simetri (garis yang membagi grafik jadi dua sama besar, x = -b/2a) dan Titik potong sumbu x & y.</p>
+                </div>
+
+                <!-- Sub 3: Langkah-langkah -->
+                <div class="materi-content" id="mat3">
+                    <h3>3. Langkah Menggambar Grafik</h3>
+                    <ol style="margin-left: 20px; line-height: 1.8;">
+                        <li>Tentukan titik potong dengan sumbu X (y = 0). Difaktorkan atau pakai rumus ABC.</li>
+                        <li>Tentukan titik potong dengan sumbu Y (x = 0). Nilainya selalu di (0, c).</li>
+                        <li>Tentukan persamaan sumbu simetri: x = -b / (2a).</li>
+                        <li>Tentukan koordinat titik puncak/balik: ( -b/2a , -D/4a ).</li>
+                        <li>Hubungkan titik-titik tersebut membentuk kurva mulus (parabola).</li>
+                    </ol>
+                </div>
+
+                <!-- Sub 4: Sifat-sifat (Nilai a) -->
+                <div class="materi-content" id="mat4">
+                    <h3>4. Sifat Grafik Berdasarkan Nilai 'a'</h3>
+                    <p>Coba perhatikan pengaruh nilai <strong>a</strong> terhadap bentuk mangkok parabola.</p>
+                    <div style="display: flex; gap: 20px; margin-top: 15px; flex-wrap: wrap;">
+                        <div style="flex: 1; min-width:200px; background: #e8f4fd; padding:15px; border-radius:10px;">
+                            <h4 style="color:var(--navy);">Jika a > 0 (Positif)</h4>
+                            <p>Grafik terbuka ke <strong>ATAS</strong> (seperti senyum 😊).</p>
+                            <p>Memiliki titik balik <strong>minimum</strong>.</p>
+                        </div>
+                        <div style="flex: 1; min-width:200px; background: #fde8e8; padding:15px; border-radius:10px;">
+                            <h4 style="color:var(--danger);">Jika a < 0 (Negatif)</h4>
+                            <p>Grafik terbuka ke <strong>BAWAH</strong> (seperti cemberut ☹️).</p>
+                            <p>Memiliki titik balik <strong>maksimum</strong>.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sub 5: Simulasi -->
+                <div class="materi-content" id="mat5">
+                    <h3>5. Mode Eksplorasi (Simulasi Interaktif)</h3>
+                    <p>Geser nilai a, b, dan c untuk melihat perubahan grafiknya secara langsung!</p>
+                    
+                    <div class="simulation-area">
+                        <div class="sim-controls">
+                            <div class="math-box" id="simEquation" style="text-align:center;">y = 1x² + 0x + 0</div>
+                            <div class="slider-group">
+                                <label for="valA">Nilai a : <span id="dispA">1</span></label>
+                                <input type="range" id="valA" min="-5" max="5" step="0.5" value="1">
+                            </div>
+                            <div class="slider-group">
+                                <label for="valB">Nilai b : <span id="dispB">0</span></label>
+                                <input type="range" id="valB" min="-10" max="10" step="1" value="0">
+                            </div>
+                            <div class="slider-group">
+                                <label for="valC">Nilai c : <span id="dispC">0</span></label>
+                                <input type="range" id="valC" min="-10" max="10" step="1" value="0">
+                            </div>
+                            <small style="color:var(--text-light)">*Geser slider untuk menggambar</small>
+                        </div>
+                        <div class="sim-canvas-container">
+                            <canvas id="graphCanvas" width="400" height="400" aria-label="Grafik Fungsi Kuadrat interaktif"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; margin-top: 20px;">
+                    <button class="btn-secondary" id="btnPrevMat" style="display:none;" onclick="app.prevMateri()">← Sebelumnya</button>
+                    <button class="btn-primary" id="btnNextMat" style="margin-left:auto;" onclick="app.nextMateri()">Selanjutnya →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION: CONTOH SOAL ================= -->
+        <section id="contoh">
+            <div class="card">
+                <h2>Contoh Soal Menggambar</h2>
+                <p>Pelajari 4 contoh berikut untuk memahami cara menggambar grafik langkah demi langkah.</p>
+                
+                <div class="contoh-grid">
+                    <!-- Contoh 1 -->
+                    <div class="card contoh-card">
+                        <h3>Contoh 1</h3>
+                        <div class="math-box">f(x) = x² - 4</div>
+                        <div style="display:flex; justify-content:center; margin: 15px 0;">
+                            <svg viewBox="0 0 100 100" style="width: 100%; max-width: 160px; background: #fff; border: 1px solid #e0e0e0; border-radius: 8px; box-shadow: inset 0 0 5px rgba(0,0,0,0.05);" aria-label="Grafik f(x) = x² - 4">
+                                <line x1="0" y1="50" x2="100" y2="50" stroke="#bdc3c7" stroke-width="1.5"/>
+                                <line x1="50" y1="0" x2="50" y2="100" stroke="#bdc3c7" stroke-width="1.5"/>
+                                <!-- Kurva -->
+                                <path d="M 30 -10 Q 50 150 70 -10" fill="none" stroke="var(--blue-muda)" stroke-width="2.5" stroke-linecap="round"/>
+                                <!-- Titik-titik penting -->
+                                <circle cx="50" cy="70" r="3" fill="var(--danger)"/> <!-- Puncak (0,-4) -->
+                                <circle cx="40" cy="50" r="3" fill="var(--danger)"/> <!-- Tipot x (-2,0) -->
+                                <circle cx="60" cy="50" r="3" fill="var(--danger)"/> <!-- Tipot x (2,0) -->
+                            </svg>
+                        </div>
+                        <ul style="font-size: 0.9rem; margin-left:15px; margin-bottom:10px;">
+                            <li>a=1, b=0, c=-4. (a>0, buka ke atas)</li>
+                            <li>Tipot sumbu x (y=0): x² - 4 = 0 → x=±2. Titik: (-2,0), (2,0)</li>
+                            <li>Tipot sumbu y (x=0): y = -4. Titik: (0,-4)</li>
+                            <li>Puncak: x=-0/2=0, y=-4. Puncak di (0,-4)</li>
+                        </ul>
+                    </div>
+                    <!-- Contoh 2 -->
+                    <div class="card contoh-card">
+                        <h3>Contoh 2</h3>
+                        <div class="math-box">f(x) = -x² + 2x + 3</div>
+                        <div style="display:flex; justify-content:center; margin: 15px 0;">
+                            <svg viewBox="0 0 100 100" style="width: 100%; max-width: 160px; background: #fff; border: 1px solid #e0e0e0; border-radius: 8px; box-shadow: inset 0 0 5px rgba(0,0,0,0.05);" aria-label="Grafik f(x) = -x² + 2x + 3">
+                                <line x1="0" y1="50" x2="100" y2="50" stroke="#bdc3c7" stroke-width="1.5"/>
+                                <line x1="50" y1="0" x2="50" y2="100" stroke="#bdc3c7" stroke-width="1.5"/>
+                                <!-- Kurva -->
+                                <path d="M 35 110 Q 55 -50 75 110" fill="none" stroke="var(--blue-muda)" stroke-width="2.5" stroke-linecap="round"/>
+                                <!-- Titik-titik penting -->
+                                <circle cx="55" cy="30" r="3" fill="var(--danger)"/> <!-- Puncak (1,4) -->
+                                <circle cx="45" cy="50" r="3" fill="var(--danger)"/> <!-- Tipot x (-1,0) -->
+                                <circle cx="65" cy="50" r="3" fill="var(--danger)"/> <!-- Tipot x (3,0) -->
+                                <circle cx="50" cy="35" r="3" fill="var(--danger)"/> <!-- Tipot y (0,3) -->
+                            </svg>
+                        </div>
+                        <ul style="font-size: 0.9rem; margin-left:15px; margin-bottom:10px;">
+                            <li>a=-1, b=2, c=3. (a<0, buka ke bawah)</li>
+                            <li>Tipot x: -x² + 2x + 3 = 0 → (x-3)(-x-1)=0 → x=3, x=-1.</li>
+                            <li>Tipot y: c = 3 → (0,3)</li>
+                            <li>Puncak: x = -2/-2 = 1. y = -(1)²+2(1)+3 = 4. Puncak (1,4)</li>
+                        </ul>
+                    </div>
+                    <!-- Contoh 3 -->
+                    <div class="card contoh-card">
+                        <h3>Contoh 3</h3>
+                        <div class="math-box">f(x) = x² - 6x + 9</div>
+                        <div style="display:flex; justify-content:center; margin: 15px 0;">
+                            <svg viewBox="0 0 100 100" style="width: 100%; max-width: 160px; background: #fff; border: 1px solid #e0e0e0; border-radius: 8px; box-shadow: inset 0 0 5px rgba(0,0,0,0.05);" aria-label="Grafik f(x) = x² - 6x + 9">
+                                <line x1="0" y1="50" x2="100" y2="50" stroke="#bdc3c7" stroke-width="1.5"/>
+                                <line x1="50" y1="0" x2="50" y2="100" stroke="#bdc3c7" stroke-width="1.5"/>
+                                <!-- Kurva -->
+                                <path d="M 45 -30 Q 65 130 85 -30" fill="none" stroke="var(--blue-muda)" stroke-width="2.5" stroke-linecap="round"/>
+                                <!-- Titik-titik penting -->
+                                <circle cx="65" cy="50" r="3" fill="var(--danger)"/> <!-- Puncak/Tipot x (3,0) -->
+                                <circle cx="50" cy="5" r="3" fill="var(--danger)"/> <!-- Tipot y (0,9) -->
+                            </svg>
+                        </div>
+                        <ul style="font-size: 0.9rem; margin-left:15px; margin-bottom:10px;">
+                            <li>a=1, b=-6, c=9. (a>0)</li>
+                            <li>Tipot x: (x-3)² = 0 → x=3. Menyinggung sumbu x di (3,0).</li>
+                            <li>Tipot y: c = 9 → (0,9)</li>
+                            <li>Puncak: D=0, puncak di (3,0) sama dengan titik potong x.</li>
+                        </ul>
+                    </div>
+                    <!-- Contoh 4 -->
+                    <div class="card contoh-card">
+                        <h3>Contoh 4</h3>
+                        <div class="math-box">f(x) = 2x² + 4x + 5</div>
+                        <div style="display:flex; justify-content:center; margin: 15px 0;">
+                            <svg viewBox="0 0 100 100" style="width: 100%; max-width: 160px; background: #fff; border: 1px solid #e0e0e0; border-radius: 8px; box-shadow: inset 0 0 5px rgba(0,0,0,0.05);" aria-label="Grafik f(x) = 2x² + 4x + 5">
+                                <line x1="0" y1="50" x2="100" y2="50" stroke="#bdc3c7" stroke-width="1.5"/>
+                                <line x1="50" y1="0" x2="50" y2="100" stroke="#bdc3c7" stroke-width="1.5"/>
+                                <!-- Kurva -->
+                                <path d="M 30 -55 Q 45 125 60 -55" fill="none" stroke="var(--blue-muda)" stroke-width="2.5" stroke-linecap="round"/>
+                                <!-- Titik-titik penting -->
+                                <circle cx="45" cy="35" r="3" fill="var(--danger)"/> <!-- Puncak (-1,3) -->
+                                <circle cx="50" cy="25" r="3" fill="var(--danger)"/> <!-- Tipot y (0,5) -->
+                            </svg>
+                        </div>
+                        <ul style="font-size: 0.9rem; margin-left:15px; margin-bottom:10px;">
+                            <li>a=2, b=4, c=5. (a>0)</li>
+                            <li>Tipot x: D = 16 - 40 = -24 (D<0). Tidak memotong sumbu X (Mengambang / Definit Positif).</li>
+                            <li>Tipot y: c = 5 → (0,5)</li>
+                            <li>Puncak: x = -4/4 = -1. y = 2(1) - 4 + 5 = 3. Puncak (-1,3)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION: LATIHAN ================= -->
+        <section id="latihan">
+            <div class="card">
+                <div class="quiz-status">
+                    <span>Soal: <span id="qNumber">1</span>/6</span>
+                    <span>Skor: <span id="qScore">0</span></span>
+                </div>
+
+                <div id="quizContainer">
+                    <!-- Q1: Benar Salah -->
+                    <div class="question-block active" data-type="tf" data-ans="salah">
+                        <h3>1. Benar atau Salah?</h3>
+                        <p>Grafik dari fungsi f(x) = -2x² + 4x - 1 akan terbuka ke <strong>ATAS</strong> karena nilai c nya negatif.</p>
+                        <div class="tf-options">
+                            <button class="tf-btn" onclick="app.checkTF(this, 'benar')">Benar</button>
+                            <button class="tf-btn" onclick="app.checkTF(this, 'salah')">Salah</button>
+                        </div>
+                    </div>
+
+                    <!-- Q2: Benar Salah -->
+                    <div class="question-block" data-type="tf" data-ans="benar">
+                        <h3>2. Benar atau Salah?</h3>
+                        <p>Titik potong sumbu Y dari fungsi f(x) = 3x² - 5x + 7 adalah di koordinat (0, 7).</p>
+                        <div class="tf-options">
+                            <button class="tf-btn" onclick="app.checkTF(this, 'benar')">Benar</button>
+                            <button class="tf-btn" onclick="app.checkTF(this, 'salah')">Salah</button>
+                        </div>
+                    </div>
+
+                    <!-- Q3: Mencocokkan -->
+                    <div class="question-block" data-type="match" data-ans="1-b,2-a">
+                        <h3>3. Mencocokkan (Tap to Match)</h3>
+                        <p>Cocokkan fungsi dengan arah buka grafiknya. Klik fungsi, lalu klik arah yang tepat.</p>
+                        <div class="match-container" id="match1">
+                            <div class="match-col source-col">
+                                <div class="match-item src" data-val="1">f(x) = 5x² - 2</div>
+                                <div class="match-item src" data-val="2">f(x) = -x² + 3x</div>
+                            </div>
+                            <div class="match-col target-col">
+                                <div class="match-item tgt" data-val="a">Terbuka ke Bawah</div>
+                                <div class="match-item tgt" data-val="b">Terbuka ke Atas</div>
+                            </div>
+                        </div>
+                        <button class="btn-primary" style="margin-top:15px; width:100%; justify-content:center" onclick="app.checkMatch('match1')">Cek Jawaban</button>
+                    </div>
+
+                    <!-- Q4: Mencocokkan -->
+                    <div class="question-block" data-type="match" data-ans="1-b,2-a">
+                        <h3>4. Mencocokkan Sumbu Simetri</h3>
+                        <p>Cocokkan fungsi dengan rumus sumbu simetrinya. (x = -b/2a)</p>
+                        <div class="match-container" id="match2">
+                            <div class="match-col source-col">
+                                <div class="match-item src" data-val="1">f(x) = x² - 4x</div>
+                                <div class="match-item src" data-val="2">f(x) = x² + 6x</div>
+                            </div>
+                            <div class="match-col target-col">
+                                <div class="match-item tgt" data-val="a">x = -3</div>
+                                <div class="match-item tgt" data-val="b">x = 2</div>
+                            </div>
+                        </div>
+                        <button class="btn-primary" style="margin-top:15px; width:100%; justify-content:center" onclick="app.checkMatch('match2')">Cek Jawaban</button>
+                    </div>
+
+                    <!-- Q5: Tap & Place (Mobile friendly alternative to Drag Drop) -->
+                    <div class="question-block" data-type="dnd" data-ans="4">
+                        <h3>5. Lengkapi Titik Puncak</h3>
+                        <p>Pilih angka yang tepat untuk mengisi nilai Y pada titik puncak grafik <strong>y = x² - 4</strong>. Titik puncaknya adalah (0, <span class="dnd-target" id="tgt1" onclick="app.targetClick(this)">?</span>).</p>
+                        <div class="dnd-source">
+                            <div class="match-item dnd-src" onclick="app.sourceClick(this)">0</div>
+                            <div class="match-item dnd-src" onclick="app.sourceClick(this)">-4</div>
+                            <div class="match-item dnd-src" onclick="app.sourceClick(this)">4</div>
+                        </div>
+                        <button class="btn-primary" style="margin-top:15px; width:100%; justify-content:center" onclick="app.checkDnD('tgt1', '-4')">Cek Jawaban</button>
+                    </div>
+
+                    <!-- Q6: Tap & Place -->
+                    <div class="question-block" data-type="dnd" data-ans="1">
+                        <h3>6. Nilai Diskriminan</h3>
+                        <p>Jika grafik <strong>tidak memotong</strong> sumbu X, maka nilai Diskriminan (D) adalah <span class="dnd-target" id="tgt2" onclick="app.targetClick(this)">?</span> nol.</p>
+                        <div class="dnd-source">
+                            <div class="match-item dnd-src" onclick="app.sourceClick(this)">&lt; (Kurang dari)</div>
+                            <div class="match-item dnd-src" onclick="app.sourceClick(this)">= (Sama dengan)</div>
+                            <div class="match-item dnd-src" onclick="app.sourceClick(this)">&gt; (Lebih dari)</div>
+                        </div>
+                        <button class="btn-primary" style="margin-top:15px; width:100%; justify-content:center" onclick="app.checkDnD('tgt2', '< (Kurang dari)')">Cek Jawaban</button>
+                    </div>
+                </div>
+
+                <div class="feedback-msg" id="quizFeedback"></div>
+
+                <div class="certificate" id="certArea">
+                    <h2>🎉 Selamat! 🎉</h2>
+                    <p>Kamu telah menyelesaikan semua latihan soal.</p>
+                    <p style="font-size: 2rem; margin:10px 0;">Skor Akhir: <strong id="finalScoreText">0</strong> / 100</p>
+                    <div class="badge">Matematikawan Muda</div>
+                    <br><br>
+                    <button class="btn-secondary" onclick="app.resetQuiz()">Ulangi Latihan</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION: REFLEKSI ================= -->
+        <section id="refleksi">
+            <div class="card">
+                <h2>Refleksi Belajar</h2>
+                <p>Bagaimana perasaanmu setelah mempelajari materi ini?</p>
+                <div class="emoji-group">
+                    <button class="emoji-btn" onclick="app.selectEmoji(this, 'senang')" title="Senang">😊</button>
+                    <button class="emoji-btn" onclick="app.selectEmoji(this, 'cukup')" title="Cukup Paham">😐</button>
+                    <button class="emoji-btn" onclick="app.selectEmoji(this, 'belajar')" title="Masih Belajar">🤔</button>
+                </div>
+                
+                <p>Apa yang kamu pelajari hari ini?</p>
+                <textarea id="refleksiText" placeholder="Tulis catatan atau kesulitan yang kamu alami..."></textarea>
+                
+                <p><strong>Ceklist Pemahaman:</strong></p>
+                <label style="display:block; margin: 10px 0; cursor:pointer;"><input type="checkbox" id="chk1"> Saya tahu bentuk umum fungsi kuadrat.</label>
+                <label style="display:block; margin: 10px 0; cursor:pointer;"><input type="checkbox" id="chk2"> Saya mengerti pengaruh nilai 'a'.</label>
+                <label style="display:block; margin: 10px 0; cursor:pointer;"><input type="checkbox" id="chk3"> Saya bisa mencari titik puncak.</label>
+
+                <button class="btn-primary" style="margin-top: 15px;" onclick="app.saveRefleksi()">Simpan Refleksi</button>
+                <div id="refleksiFeedback" style="color:var(--success); font-weight:bold; margin-top:10px; display:none;">Tersimpan! Terima kasih.</div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION: PENGEMBANG ================= -->
+        <section id="pengembang">
+            <div class="card dev-card">
+                <div class="dev-avatar">👨‍🏫</div>
+                <h2>RIZA ASFA</h2>
+                <p style="font-weight: bold; color: var(--blue-muda); margin-bottom: 10px;">GURU MATEMATIKA SMAN 2 HARAU</p>
+                <p style="color: var(--text-light); margin-bottom: 20px;">MEDIA PEMBELAJARAN MATEMATIKA<br>Materi: Grafik Fungsi Kuadrat (Kelas X)</p>
+                <hr style="border:0; height:1px; background:#ddd; margin:15px 0;">
+                <p style="font-size: 0.9rem;">Dibuat sebagai Single Page Application Interaktif untuk mendukung pembelajaran berdiferensiasi dan mandiri.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Riza Asfa - SMAN 2 Harau. All rights reserved.</p>
+    </footer>
+
+    <!-- ================= JAVASCRIPT LOGIC ================= -->
+    <script>
+        /**
+         * AUDIO SYNTHESIZER ENGINE
+         * Menggunakan Web Audio API agar tidak memerlukan file mp3 eksternal (Single File Compliant).
+         */
+        const AudioEngine = {
+            ctx: null,
+            bgmOsc: null,
+            bgmGain: null,
+            bgmInterval: null,
+            isMuted: true, // Default mute untuk mencegah autoplay policy
+            isPlayingBgm: false,
+            notes: [261.63, 293.66, 329.63, 392.00, 440.00], // Pentatonic scale (C4, D4, E4, G4, A4)
+
+            init() {
+                if (!this.ctx) {
+                    this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            },
+
+            playTone(freq, type, duration, vol = 0.1) {
+                if (this.isMuted) return;
+                this.init();
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+                
+                gain.gain.setValueAtTime(0, this.ctx.currentTime);
+                gain.gain.linearRampToValueAtTime(vol, this.ctx.currentTime + 0.05);
+                gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
+
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start();
+                osc.stop(this.ctx.currentTime + duration);
+            },
+
+            sfxClick() { this.playTone(600, 'sine', 0.1, 0.1); },
+            sfxCorrect() { 
+                this.playTone(440, 'triangle', 0.1, 0.2); 
+                setTimeout(() => this.playTone(554.37, 'triangle', 0.15, 0.2), 100); 
+                setTimeout(() => this.playTone(659.25, 'triangle', 0.3, 0.2), 200); 
+            },
+            sfxWrong() { 
+                this.playTone(300, 'sawtooth', 0.2, 0.1); 
+                setTimeout(() => this.playTone(250, 'sawtooth', 0.4, 0.1), 150); 
+            },
+            sfxDrag() { this.playTone(800, 'sine', 0.1, 0.05); },
+
+            toggleBGM() {
+                this.isMuted = !this.isMuted;
+                if (!this.isMuted) {
+                    this.init();
+                    if(!this.isPlayingBgm) {
+                        this.isPlayingBgm = true;
+                        let step = 0;
+                        this.bgmInterval = setInterval(() => {
+                            if(this.isMuted) return;
+                            const note = this.notes[Math.floor(Math.random() * this.notes.length)];
+                            this.playTone(note / 2, 'sine', 2.0, 0.02); // Sangat lembut
+                        }, 2000);
+                    }
+                }
+                return this.isMuted;
+            }
+        };
+
+
+        /**
+         * MAIN APPLICATION LOGIC
+         */
+        const app = {
+            state: {
+                progress: 0,
+                visitedSections: new Set(['beranda']),
+                materiStep: 1,
+                quizScore: 0,
+                quizCurrent: 1,
+                quizTotal: 6,
+                dndTempSource: null // Untuk tap-and-place logic
+            },
+
+            init() {
+                // Binding Navigasi
+                document.querySelectorAll('.nav-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        this.navigate(e.target.dataset.target);
+                        this.playSound('click');
+                        if(window.innerWidth <= 768) {
+                            document.getElementById('mainNav').classList.remove('mobile-open');
+                        }
+                    });
+                });
+
+                // Mobile Menu Toggle
+                document.getElementById('mobileToggle').addEventListener('click', () => {
+                    document.getElementById('mainNav').classList.toggle('mobile-open');
+                    this.playSound('click');
+                });
+
+                // Fullscreen Toggle
+                document.getElementById('btnFullscreen').addEventListener('click', () => {
+                    if (!document.fullscreenElement) {
+                        document.documentElement.requestFullscreen().catch(err => console.log(err));
+                    } else {
+                        if (document.exitFullscreen) {
+                            document.exitFullscreen();
+                        }
+                    }
+                    this.playSound('click');
+                });
+
+                // Audio Toggle
+                document.getElementById('btnBgm').addEventListener('click', () => {
+                    const isMuted = AudioEngine.toggleBGM();
+                    const icon = document.getElementById('iconVol');
+                    if(isMuted){
+                        icon.innerHTML = '<path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM3 9v6h4l5 5V4L7 9H3z"/><line x1="3" y1="3" x2="21" y2="21" stroke="white" stroke-width="2"/>';
+                    } else {
+                        icon.innerHTML = '<path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM3 9v6h4l5 5V4L7 9H3zm16 3c0 3.53-2.04 6.58-5 8.05v-2.13c1.89-1.15 3.2-3.14 3.2-5.92s-1.31-4.77-3.2-5.92V4.95c2.96 1.47 5 4.52 5 8.05z"/>';
+                    }
+                });
+
+                // Simulasi Init
+                this.initSimulation();
+
+                // Load Progress
+                this.loadProgress();
+                this.updateUI();
+                
+                // Init Match Quiz logic
+                this.initMatchLogic();
+            },
+
+            // --- Navigasi & Progress ---
+            navigate(sectionId) {
+                document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+                document.getElementById(sectionId).classList.add('active');
+                
+                document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+                document.querySelector(`.nav-btn[data-target="${sectionId}"]`).classList.add('active');
+                
+                this.state.visitedSections.add(sectionId);
+                window.scrollTo(0, 0);
+                this.updateProgress();
+            },
+
+            updateProgress() {
+                // Hitung dari total section + kuis
+                let totalSects = 5; // Beranda, materi, contoh, latihan, refleksi
+                let pct = (this.state.visitedSections.size / totalSects) * 50; 
+                
+                // Tambah dari skor kuis (max 50%)
+                pct += (this.state.quizScore / 100) * 50;
+                
+                if(pct > 100) pct = 100;
+                this.state.progress = Math.floor(pct);
+                
+                this.saveProgress();
+                this.updateUI();
+            },
+
+            updateUI() {
+                document.getElementById('mainProgress').style.width = this.state.progress + '%';
+                document.getElementById('progressText').innerText = this.state.progress + '% Selesai';
+                
+                let badge = "Pemula Math";
+                if(this.state.progress > 40) badge = "Penjelajah Kurva";
+                if(this.state.progress > 80) badge = "Ahli Parabola";
+                document.getElementById('badgeSiswa').innerText = badge;
+            },
+
+            saveProgress() {
+                localStorage.setItem('mathAppProgress_X', JSON.stringify({
+                    prog: this.state.progress,
+                    visited: Array.from(this.state.visitedSections),
+                    score: this.state.quizScore
+                }));
+            },
+
+            loadProgress() {
+                let saved = localStorage.getItem('mathAppProgress_X');
+                if(saved) {
+                    let p = JSON.parse(saved);
+                    this.state.progress = p.prog;
+                    this.state.visitedSections = new Set(p.visited);
+                    this.state.quizScore = p.score;
+                    document.getElementById('qScore').innerText = this.state.quizScore;
+                }
+            },
+
+            // --- Audio & TTS ---
+            playSound(type) {
+                if(type === 'click') AudioEngine.sfxClick();
+                if(type === 'correct') AudioEngine.sfxCorrect();
+                if(type === 'wrong') AudioEngine.sfxWrong();
+                if(type === 'drag') AudioEngine.sfxDrag();
+            },
+
+            speak(text) {
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel(); // stop current
+                    const utterance = new SpeechSynthesisUtterance(text);
+                    utterance.lang = 'id-ID';
+                    utterance.rate = 0.9;
+                    window.speechSynthesis.speak(utterance);
+                } else {
+                    alert("Browser Anda tidak mendukung fitur suara.");
+                }
+            },
+
+            // --- Materi Logika ---
+            updateMateriNav() {
+                document.querySelectorAll('.step-indicator').forEach((el, idx) => {
+                    el.className = 'step-indicator';
+                    if(idx + 1 === this.state.materiStep) el.classList.add('active');
+                    if(idx + 1 < this.state.materiStep) el.classList.add('done');
+                });
+                
+                document.querySelectorAll('.materi-content').forEach(el => el.classList.remove('active'));
+                document.getElementById('mat' + this.state.materiStep).classList.add('active');
+                
+                document.getElementById('btnPrevMat').style.display = this.state.materiStep > 1 ? 'inline-block' : 'none';
+                document.getElementById('btnNextMat').style.display = this.state.materiStep < 5 ? 'inline-block' : 'none';
+
+                if(this.state.materiStep === 5) this.drawCanvas(); // Redraw if sim shown
+            },
+            nextMateri() {
+                if(this.state.materiStep < 5) {
+                    this.state.materiStep++;
+                    this.updateMateriNav();
+                    this.playSound('click');
+                }
+            },
+            prevMateri() {
+                if(this.state.materiStep > 1) {
+                    this.state.materiStep--;
+                    this.updateMateriNav();
+                    this.playSound('click');
+                }
+            },
+
+            // --- Simulasi Canvas ---
+            initSimulation() {
+                const draw = () => {
+                    document.getElementById('dispA').innerText = document.getElementById('valA').value;
+                    document.getElementById('dispB').innerText = document.getElementById('valB').value;
+                    document.getElementById('dispC').innerText = document.getElementById('valC').value;
+                    this.drawCanvas();
+                };
+                document.getElementById('valA').addEventListener('input', draw);
+                document.getElementById('valB').addEventListener('input', draw);
+                document.getElementById('valC').addEventListener('input', draw);
+                // initial draw on display
+                setTimeout(()=>this.drawCanvas(), 500); 
+            },
+
+            drawCanvas() {
+                const canvas = document.getElementById('graphCanvas');
+                const ctx = canvas.getContext('2d');
+                const width = canvas.width;
+                const height = canvas.height;
+                
+                let a = parseFloat(document.getElementById('valA').value);
+                let b = parseFloat(document.getElementById('valB').value);
+                let c = parseFloat(document.getElementById('valC').value);
+
+                // Update text rumus
+                document.getElementById('simEquation').innerHTML = `y = ${a}x² ${b>=0?'+':'-'} ${Math.abs(b)}x ${c>=0?'+':'-'} ${Math.abs(c)}`;
+
+                ctx.clearRect(0, 0, width, height);
+
+                // Origin to center
+                const cx = width / 2;
+                const cy = height / 2;
+                const scale = 20; // 20px = 1 unit
+
+                // Draw Grid
+                ctx.strokeStyle = '#eee';
+                ctx.lineWidth = 1;
+                for(let i=0; i<width; i+=scale) {
+                    ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, height); ctx.stroke();
+                    ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(width, i); ctx.stroke();
+                }
+
+                // Draw Axes
+                ctx.strokeStyle = '#2C3E50';
+                ctx.lineWidth = 2;
+                ctx.beginPath(); ctx.moveTo(cx, 0); ctx.lineTo(cx, height); ctx.stroke(); // Y
+                ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(width, cy); ctx.stroke(); // X
+
+                // Draw Parabola
+                ctx.beginPath();
+                ctx.strokeStyle = '#E74C3C';
+                ctx.lineWidth = 3;
+                let first = true;
+                
+                for(let px = 0; px <= width; px+=2) {
+                    // Convert pixel x to cartesian x
+                    let x = (px - cx) / scale;
+                    // Calculate cartesian y
+                    let y = a*x*x + b*x + c;
+                    // Convert cartesian y to pixel y
+                    let py = cy - (y * scale);
+                    
+                    if(first) { ctx.moveTo(px, py); first = false; }
+                    else { ctx.lineTo(px, py); }
+                }
+                ctx.stroke();
+
+                // Draw Vertex Point
+                let vx = -b / (2*a);
+                let vy = a*vx*vx + b*vx + c;
+                let pvx = cx + (vx * scale);
+                let pvy = cy - (vy * scale);
+                
+                if(a !== 0) {
+                    ctx.beginPath();
+                    ctx.arc(pvx, pvy, 5, 0, 2*Math.PI);
+                    ctx.fillStyle = '#4A90E2';
+                    ctx.fill();
+                    ctx.fillText(`Puncak (${vx.toFixed(1)}, ${vy.toFixed(1)})`, pvx + 10, pvy - 10);
+                }
+            },
+
+            // --- Latihan (Kuis Engine) ---
+            showFeedback(isCorrect) {
+                const fb = document.getElementById('quizFeedback');
+                if(isCorrect) {
+                    fb.innerText = "Benar! Bagus Sekali!";
+                    fb.className = "feedback-msg correct";
+                    this.playSound('correct');
+                    this.state.quizScore += Math.floor(100/this.state.quizTotal);
+                    document.getElementById('qScore').innerText = this.state.quizScore;
+                    this.updateProgress();
+                    setTimeout(() => this.nextQuestion(), 1500);
+                } else {
+                    fb.innerText = "Kurang Tepat. Coba pikirkan lagi bentuk persamaannya.";
+                    fb.className = "feedback-msg wrong";
+                    this.playSound('wrong');
+                }
+            },
+
+            nextQuestion() {
+                const currentBlock = document.querySelectorAll('.question-block')[this.state.quizCurrent - 1];
+                currentBlock.classList.remove('active');
+                
+                document.getElementById('quizFeedback').innerText = "";
+                
+                this.state.quizCurrent++;
+                if(this.state.quizCurrent <= this.state.quizTotal) {
+                    document.getElementById('qNumber').innerText = this.state.quizCurrent;
+                    document.querySelectorAll('.question-block')[this.state.quizCurrent - 1].classList.add('active');
+                } else {
+                    // Show Certificate
+                    document.getElementById('quizContainer').style.display = 'none';
+                    document.querySelector('.quiz-status').style.display = 'none';
+                    document.getElementById('certArea').style.display = 'block';
+                    document.getElementById('finalScoreText').innerText = this.state.quizScore;
+                    if(this.state.quizScore > 90) AudioEngine.sfxCorrect(); // special sound
+                }
+            },
+
+            checkTF(btn, ans) {
+                const block = btn.closest('.question-block');
+                const correctAns = block.dataset.ans;
+                this.showFeedback(ans === correctAns);
+            },
+
+            // --- Matching Logic ---
+            initMatchLogic() {
+                document.querySelectorAll('.match-container').forEach(container => {
+                    let selectedSrc = null;
+                    container.querySelectorAll('.src').forEach(el => {
+                        el.addEventListener('click', (e) => {
+                            container.querySelectorAll('.src').forEach(s => s.classList.remove('selected'));
+                            e.target.classList.add('selected');
+                            selectedSrc = e.target;
+                            this.playSound('click');
+                        });
+                    });
+                    container.querySelectorAll('.tgt').forEach(el => {
+                        el.addEventListener('click', (e) => {
+                            if(selectedSrc && !el.classList.contains('matched')) {
+                                el.dataset.paired = selectedSrc.dataset.val;
+                                el.innerText = selectedSrc.innerText + " ➔ " + el.innerText;
+                                el.classList.add('matched');
+                                selectedSrc.classList.add('matched');
+                                selectedSrc.classList.remove('selected');
+                                selectedSrc = null;
+                                this.playSound('drag');
+                            }
+                        });
+                    });
+                });
+            },
+
+            checkMatch(containerId) {
+                const container = document.getElementById(containerId);
+                const block = container.closest('.question-block');
+                const ansString = block.dataset.ans; // e.g., "1-b,2-a"
+                const ansPairs = ansString.split(',');
+                
+                let correctCount = 0;
+                ansPairs.forEach(pair => {
+                    let [srcVal, tgtVal] = pair.split('-');
+                    let tgtEl = container.querySelector(`.tgt[data-val="${tgtVal}"]`);
+                    if(tgtEl && tgtEl.dataset.paired === srcVal) {
+                        correctCount++;
+                    }
+                });
+
+                if(correctCount === ansPairs.length) {
+                    this.showFeedback(true);
+                } else {
+                    this.showFeedback(false);
+                    // Reset if wrong
+                    container.querySelectorAll('.matched').forEach(el => {
+                        el.classList.remove('matched');
+                        if(el.classList.contains('tgt')) {
+                            el.dataset.paired = "";
+                            el.innerText = el.dataset.val === 'a' ? (containerId==='match1'?"Terbuka ke Bawah":"x = -3") : (containerId==='match1'?"Terbuka ke Atas":"x = 2"); // Reset text manually based on design
+                        }
+                    });
+                }
+            },
+
+            // --- Tap & Place (Drag Drop Alternative) ---
+            sourceClick(el) {
+                if(el.classList.contains('matched')) return;
+                document.querySelectorAll('.dnd-src').forEach(s => s.classList.remove('selected'));
+                el.classList.add('selected');
+                this.state.dndTempSource = el;
+                this.playSound('click');
+            },
+            
+            targetClick(el) {
+                if(this.state.dndTempSource) {
+                    el.innerText = this.state.dndTempSource.innerText;
+                    el.classList.add('filled');
+                    this.state.dndTempSource.classList.add('matched');
+                    this.state.dndTempSource.style.opacity = '0.3';
+                    this.state.dndTempSource.classList.remove('selected');
+                    this.state.dndTempSource = null;
+                    this.playSound('drag');
+                }
+            },
+
+            checkDnD(targetId, expectedVal) {
+                const el = document.getElementById(targetId);
+                if(el.innerText === expectedVal) {
+                    this.showFeedback(true);
+                } else {
+                    this.showFeedback(false);
+                    // Reset
+                    el.innerText = "?";
+                    el.classList.remove('filled');
+                    document.querySelectorAll('.dnd-src').forEach(s => { s.classList.remove('matched'); s.style.opacity='1';});
+                }
+            },
+
+            resetQuiz() {
+                this.state.quizCurrent = 1;
+                this.state.quizScore = 0;
+                document.getElementById('qScore').innerText = '0';
+                document.getElementById('qNumber').innerText = '1';
+                
+                document.querySelectorAll('.question-block').forEach((el, idx) => {
+                    el.classList.remove('active');
+                    if(idx === 0) el.classList.add('active');
+                });
+                
+                document.getElementById('quizContainer').style.display = 'block';
+                document.querySelector('.quiz-status').style.display = 'flex';
+                document.getElementById('certArea').style.display = 'none';
+                document.getElementById('quizFeedback').innerText = "";
+                
+                // Reset DND & Match visual states
+                document.querySelectorAll('.matched, .selected, .filled').forEach(el => {
+                    el.classList.remove('matched', 'selected', 'filled');
+                    el.style.opacity = '1';
+                });
+                document.getElementById('tgt1').innerText = "?";
+                document.getElementById('tgt2').innerText = "?";
+                document.querySelectorAll('.tgt').forEach(el => {
+                    el.dataset.paired = "";
+                    if(el.dataset.val === 'a') el.innerText = el.closest('#match1') ? "Terbuka ke Bawah" : "x = -3";
+                    if(el.dataset.val === 'b') el.innerText = el.closest('#match1') ? "Terbuka ke Atas" : "x = 2";
+                });
+                
+                this.updateProgress();
+            },
+
+            // --- Refleksi ---
+            selectEmoji(btn, type) {
+                document.querySelectorAll('.emoji-btn').forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+                this.playSound('click');
+            },
+            saveRefleksi() {
+                const fb = document.getElementById('refleksiFeedback');
+                fb.style.display = 'block';
+                this.playSound('correct');
+                setTimeout(() => fb.style.display = 'none', 3000);
+            }
+        };
+
+        // Mulai aplikasi
+        window.addEventListener('DOMContentLoaded', () => {
+            app.init();
+        });
+
+    </script>
+</body>
+</html>
